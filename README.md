@@ -2,44 +2,72 @@
 
 Laravel アプリケーションのドメイン駆動開発（DDD）アーキテクチャに基づいたアカウント管理機能が実装してみました。
 
-## ルーティング設定完了
-
-### 修正した内容：
-
-1. `bootstrap/app.php`に`api`ルートの設定を追加
-2. `routes/api.php`から重複した`Route::prefix('api')`を削除
-3. `composer.json`の autoload 設定を更新して`src`フォルダを認識
-
 ## ディレクトリ構造
 
+### アプリケーション
+
 ```
-src/
-├── Domain/                 # ドメインレイヤー
-│   ├── Entities/           # エンティティ
-│   │   └── User.php        # ユーザーエンティティ
-│   │
-│   ├── ValueObjects/       # バリューオブジェクト
-│   │   ├── Email.php       # メールアドレス
-│   │   ├── Password.php    # パスワード
-│   │   ├── UserId.php      # ユーザーID（UUID）
-│   │   └── UserName.php    # ユーザー名
-│   │
-│   └── Repositories/       # リポジトリインターフェース
-│       └── UserRepositoryInterface.php
+app/
+├── Application/                # アプリケーション層
+│   └── User/                       # パッケージ(ユーザー)
+│       ├── Commands/                   # コマンド(入力)
+│       ├── DTOs/                       # データ転送オブジェクト(出力)
+│       └── Services/                   # アプリケーションサービス
+│           └── UserApplicaitonService.php
 │
-├── Application/            # アプリケーションレイヤー
-│   ├── Services/           # アプリケーションサービス
-│   │   └── UserApplicationService.php
-│   │
-│   └── DTOs/               # データ転送オブジェクト
-│       ├── UserDTO.php
-│       ├── CreateUserDTO.php
-│       ├── UpdateUserDTO.php
-│       └── ChangePasswordDTO.php
+├── Domain/                     # ドメイン層
+│   └── User/                       # パッケージ(ユーザー)
+│       ├── Entities/                   # エンティティ
+│       ├── Factories/                  # ファクトリー
+│       ├── Repositories/               # リポジトリ(インターフェース)
+│       │   └── IUserRepository.php
+│       ├── Services/                   # ドメインサービス
+│       └── ValueObjects/               # バリューオブジェクト
 │
-└── Infrastructure/         # インフラストラクチャレイヤー
-    └── Repositories/       # リポジトリの実装
-        └── UserRepository.php
+├── Infrastructure/             # インフラストラクチャ層
+│   ├── User/                       # パッケージ(ユーザー)
+│   │   ├── ExternalApi/                # 外部API
+│   │   ├── Models/                     # モデル
+│   │   └── Repositories/               # リポジトリ(実装)
+│   │       └── UserRepository.php
+│   └── Utils/
+│
+├── Presentation/               # プレゼンテーション層
+│   ├── Controllers/                # コントローラー
+│   ├── Requests/                   # フォームリクエスト
+│   └── Resources/                  # APIリソース
+│
+└── Providers/                  # DIコンテナ定義
+    └── AppServiceProvider.php      # IUserRepository → UserRepository
+```
+
+### テストコード（Feature / Unit）
+
+```
+tests/
+├── Feature/
+│   └── Presentation/
+│       └── Controllers/
+│           └── API/
+│               └── AccountControllerTest.php
+│
+├── Mocks/
+│
+└── Unit/
+    ├── Applicaiton/
+    │    └── User/
+    │        └── Services/
+    │            └── UserApplicaitonServiceTest.php
+    ├── Domain/
+    │    └── User/
+    │        ├── Entities/
+    │        │   └── UserTest.php
+    │        └── ValueObjects/
+    │            ├── EmailTest.php
+    │            ├── PasswordTest.php
+    │            ├── UserIdTest.php
+    │            └── UserNameTest.php
+    └── Infrastructure/
 ```
 
 ## アーキテクチャの説明

@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\AccountController;
+use App\Presentation\Controllers\Api\AccountController;
 use Illuminate\Support\Facades\Route;
 
 // Account Management Routes

@@ -38,7 +38,7 @@ logs:
 
 .PHONY: ps
 ps:
-	@$(SAIL) $(SAIL_ARGS) ps
+	@$(SAIL) $(SAIL_ARGS) ps -a
 
 .PHONY: stop
 stop:
