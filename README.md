@@ -50,9 +50,11 @@ tests/
 │       └── Controllers/
 │           └── API/
 │               └── AccountControllerTest.php
-│
 ├── Mocks/
-│
+│   └── Infrastructure/
+│       └── User/
+│           └── Repositories/
+│               └── InMemoryUserRepository.php
 └── Unit/
     ├── Applicaiton/
     │    └── User/
